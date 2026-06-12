@@ -1,0 +1,26 @@
+---
+import { mission } from '../data/site';
+---
+<section id="mission" class="relative scroll-mt-20 bg-ink text-white">
+  <!-- subtle altitude motif -->
+  <div class="absolute inset-0 z-0 opacity-30">
+    <img
+      src="/media/tom-gilles-rad-assemblies-gym-assembly.jpg"
+      alt=""
+      aria-hidden="true"
+      class="h-full w-full object-cover object-center"
+      loading="lazy"
+    />
+    <div class="absolute inset-0 bg-ink/80"></div>
+  </div>
+
+  <div class="section relative z-10 max-w-4xl">
+    <p class="kicker">{mission.kicker}</p>
+    <h2 class="display mt-4 text-4xl md:text-5xl">{mission.heading}</h2>
+    <div class="mt-4 rule"></div>
+    <div class="mt-8 space-y-5 text-lg leading-relaxed text-white/80">
+      {mission.body.map((p) => <p>{p}</p>)}
+    </div>
+    <a href={mission.cta.href} class="btn-gold mt-10">{mission.cta.label}</a>
+  </div>
+</section>

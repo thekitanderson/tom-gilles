@@ -1,0 +1,63 @@
+---
+import { brand, hero } from '../data/site';
+---
+<section class="relative flex min-h-[100svh] items-center overflow-hidden bg-ink">
+  <!-- Full-bleed background media. Poster paints first; muted video loop layers
+       over it. On reduced-motion the video is hidden and the poster remains. -->
+  <div class="absolute inset-0 z-0">
+    <img
+      src={hero.poster}
+      alt="Tom Gilles speaking at a school assembly"
+      class="h-full w-full object-cover object-center"
+      fetchpriority="high"
+    />
+    <video
+      class="absolute inset-0 hidden h-full w-full object-cover object-center motion-safe:block"
+      autoplay
+      muted
+      loop
+      playsinline
+      poster={hero.poster}
+      aria-hidden="true"
+    >
+      <source src={hero.video.mp4} type="video/mp4" />
+      <source src={hero.video.webm} type="video/webm" />
+    </video>
+    <!-- Legibility overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/55 to-ink/85"></div>
+    <div class="absolute inset-0 bg-ink/20"></div>
+  </div>
+
+  <div class="relative z-10 mx-auto w-full max-w-6xl px-6 pt-24">
+    <p class="kicker mb-5">{brand.acronym}</p>
+    <h1 class="display text-white text-6xl sm:text-7xl md:text-8xl">{brand.name}</h1>
+    <h2
+      class="display mt-3 text-gold text-2xl sm:text-3xl md:text-4xl font-300"
+    >
+      {brand.program}
+    </h2>
+
+    <p class="mt-8 max-w-2xl font-display text-2xl font-300 uppercase tracking-wide text-white/90 sm:text-3xl">
+      {hero.tagline}
+    </p>
+    <p class="mt-5 max-w-xl text-base leading-relaxed text-white/75">
+      {hero.positioning}
+    </p>
+
+    <div class="mt-10 flex flex-wrap gap-4">
+      <a href={hero.primaryCta.href} class="btn-gold">{hero.primaryCta.label}</a>
+      <a href={hero.secondaryCta.href} class="btn-ghost-light">{hero.secondaryCta.label}</a>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <a
+    href="#story"
+    aria-label="Scroll to story"
+    class="absolute bottom-7 left-1/2 z-10 -translate-x-1/2 text-white/50 transition-colors hover:text-gold"
+  >
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </a>
+</section>

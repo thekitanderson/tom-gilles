@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+import { brand, seo } from '../data/site';
+
+const canonical = `https://${brand.domain}/`;
+
+// ── Dual-entity JSON-LD ────────────────────────────────────────────────
+// A Person (Tom Gilles) and an Organization (Rad Assemblies) explicitly
+// linked, so crawlers tie the name and the program to one site. Verified
+// facts only (content-source.md). @id anchors let the two nodes reference
+// each other.
+const personId = `${canonical}#tom-gilles`;
+const orgId = `${canonical}#rad-assemblies`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: 'Tom Gilles',
+      jobTitle: 'Motivational Speaker & Evangelist',
+      description:
+        'Former world-record snowboarder turned evangelist and motivational ' +
+        'school-assembly speaker, reaching over 100,000 young adults across America.',
+      url: canonical,
+      image: `${canonical.replace(/\/$/, '')}${seo.ogImage}`,
+      worksFor: { '@id': orgId },
+      brand: { '@id': orgId },
+      knowsAbout: [
+        'Motivational speaking',
+        'School assemblies',
+        'Snowboarding',
+        'Resilience',
+        'Faith',
+      ],
+    },
+    {
+      '@type': 'Organization',
+      '@id': orgId,
+      name: 'Rad Assemblies',
+      alternateName: ['RAD Assemblies', 'Realizing Audacious Dreams'],
+      url: canonical,
+      founder: { '@id': personId },
+      member: { '@id': personId },
+      email: brand.bookingEmail,
+      description:
+        'Rad Assemblies — Realizing Audacious Dreams. School assemblies and ' +
+        'events led by speaker Tom Gilles.',
+      ...(seo.ogImage ? { logo: `${canonical.replace(/\/$/, '')}${seo.ogImage}` } : {}),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${canonical}#website`,
+      url: canonical,
+      name: seo.ogSiteName,
+      about: { '@id': personId },
+      publisher: { '@id': orgId },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <meta name="author" content="Tom Gilles" />
+
+    <!-- Open Graph: site_name = program, title leads with the person -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={seo.ogSiteName} />
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${canonical.replace(/\/$/, '')}${seo.ogImage}`} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={seo.title} />
+    <meta name="twitter:description" content={seo.description} />
+    <meta name="twitter:image" content={`${canonical.replace(/\/$/, '')}${seo.ogImage}`} />
+
+    <!-- Fonts: light display + clean body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

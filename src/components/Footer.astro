@@ -1,0 +1,23 @@
+---
+import { brand, signatureLines } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="bg-ink text-white">
+  <div class="mx-auto max-w-6xl px-6 py-14">
+    <p class="font-display text-lg font-300 uppercase tracking-wide text-gold">
+      {signatureLines[0]}
+    </p>
+    <div class="mt-8 flex flex-col gap-6 border-t border-white/10 pt-8 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="font-display text-xl font-600 uppercase tracking-widest2">{brand.name}</p>
+        <p class="font-display text-xs uppercase tracking-widest2 text-gold">
+          {brand.program} — {brand.acronym}
+        </p>
+      </div>
+      <div class="text-sm text-white/60">
+        <a href={`mailto:${brand.bookingEmail}`} class="hover:text-gold">{brand.bookingEmail}</a>
+        <p class="mt-2 text-xs">© {year} {brand.name}. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</footer>

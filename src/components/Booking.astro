@@ -1,0 +1,162 @@
+---
+import { brand, booking } from '../data/site';
+
+const provider = brand.form.provider;
+const key = brand.form.key;
+const actionMap: Record<string, string> = {
+  web3forms: 'https://api.web3forms.com/submit',
+  formspree: key ? `https://formspree.io/f/${key}` : '',
+};
+const action = provider ? actionMap[provider] : '';
+const configured = Boolean(provider && key && action);
+---
+<section id="booking" class="scroll-mt-20 bg-snow">
+  <div class="section grid gap-14 md:grid-cols-2">
+    <div>
+      <p class="kicker">{booking.kicker}</p>
+      <h2 class="display mt-4 text-ink text-4xl md:text-5xl">{booking.heading}</h2>
+      <div class="mt-4 rule"></div>
+      <p class="mt-8 text-lg leading-relaxed text-slate">{booking.body}</p>
+      <p class="mt-8 font-display text-sm uppercase tracking-widest2 text-ink">
+        Or email directly
+      </p>
+      <a
+        href={`mailto:${brand.bookingEmail}`}
+        class="mt-1 inline-block text-gold underline-offset-4 hover:underline"
+        >{brand.bookingEmail}</a
+      >
+      {
+        brand.phone && (
+          <p class="mt-4 font-display text-sm uppercase tracking-widest2 text-ink">
+            Call <span class="text-gold">{brand.phone}</span>
+          </p>
+        )
+      }
+    </div>
+
+    <div>
+      <form
+        id="booking-form"
+        class="space-y-5"
+        method="POST"
+        action={action || undefined}
+        data-provider={provider}
+        data-fallback-email={brand.bookingEmail}
+        novalidate
+      >
+        {provider === 'web3forms' && <input type="hidden" name="access_key" value={key} />}
+        <input type="hidden" name="subject" value="New booking inquiry — Rad Assemblies" />
+        <input type="hidden" name="from_name" value="Rad Assemblies website" />
+        <!-- honeypot -->
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="block">
+            <span class="mb-1.5 block font-display text-xs font-semibold uppercase tracking-widest2 text-ink">Name</span>
+            <input
+              name="name"
+              type="text"
+              required
+              class="w-full border border-ink/20 bg-white px-4 py-3 text-ink outline-none transition focus:border-gold"
+            />
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block font-display text-xs font-semibold uppercase tracking-widest2 text-ink">Email</span>
+            <input
+              name="email"
+              type="email"
+              required
+              class="w-full border border-ink/20 bg-white px-4 py-3 text-ink outline-none transition focus:border-gold"
+            />
+          </label>
+        </div>
+        <label class="block">
+          <span class="mb-1.5 block font-display text-xs font-semibold uppercase tracking-widest2 text-ink">Phone</span>
+          <input
+            name="phone"
+            type="tel"
+            class="w-full border border-ink/20 bg-white px-4 py-3 text-ink outline-none transition focus:border-gold"
+          />
+        </label>
+        <label class="block">
+          <span class="mb-1.5 block font-display text-xs font-semibold uppercase tracking-widest2 text-ink">Tell Tom about your event</span>
+          <textarea
+            name="message"
+            rows="4"
+            required
+            class="w-full border border-ink/20 bg-white px-4 py-3 text-ink outline-none transition focus:border-gold"
+          ></textarea>
+        </label>
+
+        <button type="submit" class="btn-gold w-full sm:w-auto">Send to Tom</button>
+
+        <p id="booking-status" class="hidden text-sm" role="status" aria-live="polite"></p>
+        {
+          !configured && (
+            <p class="text-xs leading-relaxed text-slate">
+              {/* Visible only until a form key is added at deploy. Not a broken state — submit opens the visitor's email app addressed to Tom. */}
+              Submitting opens your email app addressed to Tom.
+            </p>
+          )
+        }
+      </form>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ successMessage: booking.successMessage }}>
+  (() => {
+    const form = document.getElementById('booking-form');
+    if (!form) return;
+    const status = document.getElementById('booking-status');
+    const provider = form.dataset.provider;
+    const fallbackEmail = form.dataset.fallbackEmail;
+
+    const show = (msg, ok) => {
+      if (!status) return;
+      status.textContent = msg;
+      status.classList.remove('hidden');
+      status.style.color = ok ? '#1a7f37' : '#b42318';
+    };
+
+    form.addEventListener('submit', async (e) => {
+      const data = new FormData(form);
+      if (data.get('botcheck')) return; // honeypot tripped
+
+      // No provider configured -> graceful mailto fallback (never broken).
+      if (!provider || !form.getAttribute('action')) {
+        e.preventDefault();
+        const body =
+          `Name: ${data.get('name') || ''}\n` +
+          `Email: ${data.get('email') || ''}\n` +
+          `Phone: ${data.get('phone') || ''}\n\n` +
+          `${data.get('message') || ''}`;
+        const href =
+          `mailto:${fallbackEmail}` +
+          `?subject=${encodeURIComponent('Booking inquiry — Rad Assemblies')}` +
+          `&body=${encodeURIComponent(body)}`;
+        window.location.href = href;
+        show('Opening your email app…', true);
+        return;
+      }
+
+      // Provider configured -> AJAX submit, stay on page.
+      e.preventDefault();
+      try {
+        const res = await fetch(form.getAttribute('action'), {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' },
+        });
+        if (res.ok) {
+          form.reset();
+          show(successMessage, true);
+        } else {
+          show('Something went wrong. Please email Tom directly.', false);
+        }
+      } catch {
+        show('Something went wrong. Please email Tom directly.', false);
+      }
+    });
+  })();
+</script>

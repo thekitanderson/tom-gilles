@@ -1,0 +1,18 @@
+---
+import { press } from '../data/site';
+---
+<section class="bg-ink text-white">
+  <div class="section flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
+    <div class="max-w-2xl">
+      <p class="kicker">{press.kicker}</p>
+      <h2 class="display mt-4 text-3xl md:text-4xl">{press.heading}</h2>
+      <p class="mt-5 text-lg leading-relaxed text-white/80">{press.body}</p>
+    </div>
+    <a href={press.oneSheet.href} class="btn-ghost-light shrink-0" download>
+      <svg class="mr-3" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      {press.oneSheet.label}
+    </a>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+---
+import { testimonials } from '../data/site';
+---
+<section id="testimonials" class="scroll-mt-20 bg-snow">
+  <div class="section">
+    <p class="kicker">{testimonials.kicker}</p>
+    <h2 class="display mt-4 text-ink text-4xl md:text-5xl">
+      Trusted by the people who book him.
+    </h2>
+    <div class="mt-4 rule"></div>
+
+    <div class="mt-12 grid gap-8 md:grid-cols-2">
+      {
+        testimonials.items.map((t) => (
+          <figure class="flex flex-col border border-ink/10 bg-white p-8">
+            <span class="font-display text-3xl text-gold leading-none">“</span>
+            <blockquote class="mt-2 flex-1 text-lg leading-relaxed text-ink">
+              {t.quote}
+            </blockquote>
+            <figcaption class="mt-6 border-t border-ink/10 pt-5 font-display text-sm uppercase tracking-widest2 text-ink">
+              {t.name}
+              <span class="mt-1 block font-body text-xs normal-case tracking-normal text-slate">
+                {t.role}
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

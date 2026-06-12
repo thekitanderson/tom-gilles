@@ -1,0 +1,34 @@
+---
+import { coaching } from '../data/site';
+---
+<section id="coaching" class="scroll-mt-20 bg-navy text-white">
+  <div class="section grid gap-14 md:grid-cols-12">
+    <div class="md:col-span-5">
+      <p class="kicker">{coaching.kicker}</p>
+      <h2 class="display mt-4 text-3xl md:text-4xl">{coaching.heading}</h2>
+      <div class="mt-4 rule"></div>
+      <div class="mt-8 space-y-5 text-lg leading-relaxed text-white/80">
+        {coaching.body.map((p) => <p>{p}</p>)}
+      </div>
+      <a href={coaching.cta.href} class="btn-ghost-gold mt-10">{coaching.cta.label}</a>
+    </div>
+
+    <div class="space-y-6 md:col-span-7">
+      {
+        coaching.testimonials.map((t) => (
+          <figure class="border border-white/15 bg-white/5 p-7">
+            <blockquote class="text-base leading-relaxed text-white/85">
+              “{t.quote}”
+            </blockquote>
+            <figcaption class="mt-5 font-display text-sm uppercase tracking-widest2 text-gold">
+              {t.name}
+              <span class="block font-body text-xs normal-case tracking-normal text-white/55">
+                {t.role}
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

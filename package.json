@@ -1,0 +1,18 @@
+{
+  "name": "tom-gilles",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tom Gilles — Rad Assemblies. One-page personal-brand site for school-assembly speaker & evangelist.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/tailwind": "^5.1.2",
+    "astro": "^4.16.18",
+    "tailwindcss": "^3.4.17"
+  }
+}
