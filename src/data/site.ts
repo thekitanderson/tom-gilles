@@ -4,7 +4,9 @@
  *
  * Copy is canonical first-party material from content-source.md (Tom, 2026-06-11).
  * Verbatim quotes are marked. Do not add unverified biography or invented reach
- * numbers. Faith-forward by client directive (Q7).
+ * numbers. Public page is SECULAR by client directive (Sprint 02 — "Full Reggie":
+ * faith kept entirely off the public site; faith copy lives in content-source.md
+ * for off-site/church channels only).
  */
 
 export const brand = {
@@ -35,12 +37,12 @@ export const brand = {
 
 export const seo = {
   // Leads with the person; both entity terms present.
-  title: 'Tom Gilles — Rad Assemblies | School Assembly Speaker & Evangelist',
+  title: 'Tom Gilles — Rad Assemblies | School Assembly Speaker',
   description:
-    'Tom Gilles is a former world-record snowboarder turned evangelist and ' +
-    'motivational speaker. Through Rad Assemblies he reaches over 100k young ' +
-    'adults — daring them to realize audacious dreams and to ask God if He is real. ' +
-    'Book Tom for your school assembly or event.',
+    'Tom Gilles is a former world-record snowboarder turned motivational ' +
+    'school-assembly speaker. Through Rad Assemblies he reaches over 100k young ' +
+    'adults — daring them to realize audacious dreams and own their choices, ' +
+    'resilience, and future. Book Tom for your school assembly or event.',
   ogSiteName: 'Rad Assemblies',
   // og:image — replace with a real branded share image when available.
   ogImage: '/media/tom-gilles-rad-assemblies-school-assembly-speaker.jpg',
@@ -50,7 +52,7 @@ export const hero = {
   // H1 / H2 set from brand. Hope/redemption tagline drawn from verified lines.
   tagline: 'Your superpower is how you respond.',
   positioning:
-    'Former world-record snowboarder. Evangelist. Motivational school-assembly ' +
+    'Former world-record snowboarder. Motivational school-assembly ' +
     'speaker reaching over 100k young adults across America.',
   primaryCta: { label: 'Book Tom', href: '#booking' },
   secondaryCta: { label: 'Watch Tom Speak', href: '#story' },
@@ -85,7 +87,8 @@ export const accolades = [
 export const story = {
   kicker: 'The Story',
   heading: 'From the top of the world to the end of himself — and back.',
-  // Paragraphs paraphrase Tom's own words (content-source.md). Faith-forward.
+  // Paragraphs paraphrase Tom's own words (content-source.md). Secular framing
+  // (Sprint 02) — redemption arc kept, faith stripped per "Full Reggie."
   paragraphs: [
     'Tom grew up dyslexic and struggling in school. It took him time to figure ' +
       'out how his brain worked — and that understanding is ultimately what ' +
@@ -94,15 +97,16 @@ export const story = {
       'He got everything he ever wanted. But through compromise, the dream turned ' +
       'into a nightmare. Seven years into touring the world, Tom found himself ' +
       'addicted, depressed, and alone. Something needed to change.',
-    'His neighbor shared a quick testimony and the gospel, and challenged Tom to ' +
-      'ask God to show up if He was real. God is real — and He healed Tom ' +
-      'through His Holy Spirit. Freed from sin, Tom now carries that same dare to ' +
-      'every audience he stands in front of: ask God if He’s real.',
+    'So he changed it. Tom did the hard work of turning his life around — owning ' +
+      'his choices, rebuilding from the bottom, and discovering that how you ' +
+      'respond is the one thing nobody can take from you. Today he carries that ' +
+      'same message to every audience he stands in front of, reaching over 100k ' +
+      'young adults across America.',
   ],
   pullQuote: 'Obstacles are ultimately opportunities to overcome, and setbacks are setups for great comebacks.',
 } as const;
 
-/** Mission — first-person pitch to schools, faith-forward and honest. */
+/** Mission — first-person pitch to schools, secular and honest. */
 export const mission = {
   kicker: 'Why Schools Book Tom',
   heading: 'A message students remember — and a hope they can hold onto.',
@@ -112,8 +116,7 @@ export const mission = {
       'that nobody warns them about, and he turns that story into a challenge they ' +
       'can use on Monday morning — about their attitude, their effort, their ' +
       'friends, and their choices.',
-    'Tom speaks faith-forward, openly and credibly, in public schools across the ' +
-      'country. His message meets students where they are on vaping, substances, ' +
+    'His message meets students where they are on vaping, substances, ' +
       'bullying, kindness, and hope, and points them toward a future worth ' +
       'choosing. Audiences walk away knowing they were seen, valued, heard, and ' +
       'cared about.',
@@ -121,7 +124,7 @@ export const mission = {
   cta: { label: 'Book Tom for your school', href: '#booking' },
 } as const;
 
-/** Speaking topics with ✔ takeaways (Leah device). Faith-forward block included. */
+/** Speaking topics with ✔ takeaways (Leah device). Secular — Sprint 02. */
 export const speakingTopics = [
   {
     label: 'Dreams',
@@ -160,15 +163,15 @@ export const speakingTopics = [
     ],
   },
   {
-    label: 'Faith',
-    title: 'I Dare You to Ask God if He’s Real',
+    label: 'Purpose',
+    title: 'Live a Life Without Regrets',
     blurb:
-      'Tom’s testimony and the Gospel, told openly — the heart of his ' +
-      'evening and off-campus events, and the dare that changed his own life.',
+      'The comeback message in full — Tom’s story of hitting bottom and ' +
+      'rebuilding becomes a challenge to own your future before it owns you.',
     takeaways: [
-      'Tom’s full testimony: addiction, the dare, and healing',
-      'The Gospel presented clearly and personally',
-      'An invitation to ask God to show up — and to live a life without regrets',
+      'Why the choices you make now write the story you’ll tell later',
+      'How owning your attitude and effort builds a life you’re proud of',
+      '“Live a life without regrets.”',
     ],
   },
 ] as const;
@@ -198,7 +201,7 @@ export const coaching = {
         'causes — and not just change your business or your mindset, but ' +
         'create transformational internal change so that you feel a state of flow. ' +
         'And most importantly, the ability to have self-awareness to know when ' +
-        'you’re off track and how to adjust. Tom’s God-given gift is ' +
+        'you’re off track and how to adjust. Tom’s gift is ' +
         'helping others to see their potential and help that come out.',
       name: 'Will Robins',
       role: 'PGA Professional',
@@ -232,12 +235,6 @@ export const testimonials = {
       name: 'Laura Bollan',
       role: 'former Director of Healthy Communities, Sarah Bush Lincoln Health Center',
     },
-    {
-      quote:
-        'Tom has a great passion for evangelism and can reach kids through sports.',
-      name: 'Erin Barry',
-      role: 'Youth Director, FBC Monticello',
-    },
   ],
 } as const;
 
@@ -256,11 +253,11 @@ export const press = {
 
 export const booking = {
   kicker: 'Book Tom',
-  heading: 'Bring Tom to your school, church, or event.',
+  heading: 'Bring Tom to your school or event.',
   body:
     'Tell Tom a little about your event and he’ll be in touch. For school ' +
-    'assemblies, Gospel events, and one-on-one coaching alike, this is the place ' +
-    'to start.',
+    'assemblies, community events, and one-on-one coaching alike, this is the ' +
+    'place to start.',
   successMessage: 'Thanks — your message is on its way to Tom. He’ll be in touch soon.',
 } as const;
 
